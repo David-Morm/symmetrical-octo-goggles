@@ -1,1 +1,8 @@
-{"$schema":"https://schema.railpack.com","deploy":{"aptPackages":["ca-certificates","curl","unzip"],"startCommand":"sh start.sh"},"provider":"shell"}
+{
+  "$schema": "https://schema.railpack.com",
+  "provider": "shell",
+  "deploy": {
+    "aptPackages": ["python3"],
+    "startCommand": "sh start.sh"
+  }
+}
