@@ -23,4 +23,6 @@ ENV PORT=3000 \
 
 USER app
 EXPOSE 3000
+HEALTHCHECK --interval=30s --timeout=3s --start-period=5s --retries=3 \
+  CMD nc -z 127.0.0.1 "${PORT:-3000}" || exit 1
 ENTRYPOINT ["/usr/local/bin/entrypoint.sh"]

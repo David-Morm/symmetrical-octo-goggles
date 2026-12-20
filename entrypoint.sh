@@ -65,4 +65,5 @@ cat > /tmp/config.json <<EOF
 EOF
 
 xray run -test -c /tmp/config.json
+echo "starting VLESS+WebSocket on 0.0.0.0:${PORT} path ${WS_PATH} (TLS terminated by the platform hostname; client port is 443)"
 exec xray run -c /tmp/config.json

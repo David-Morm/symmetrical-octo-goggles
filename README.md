@@ -11,8 +11,15 @@ is blocked in the routing rules.
 
 ## Deploy (Maxlayer)
 
-- Build type: `dockerfile`
-- App port: `3000`
+Either build type works:
+
+- `dockerfile` (preferred): Xray is baked into the image at build time.
+- `railpack` (default/automatic): `railpack.json` forces the shell
+  provider and `start.sh` downloads the same pinned, SHA-256-verified
+  Xray release at container start.
+
+- App port: `3000` (internal container port; clients connect to the
+  app hostname on `443`, never to `3000` directly)
 - Environment variables:
   - `UUID` — a random UUID, marked **secret** (required)
   - `WS_PATH` — WebSocket path, e.g. `/ws` (optional, default `/ws`)
@@ -29,3 +36,13 @@ vless://<UUID>@<app-hostname>:443?type=ws&security=tls&encryption=none&host=<app
 ```
 
 If `WS_PATH` is not `/ws`, URL-encode it in the `path` parameter.
+
+## Troubleshooting
+
+- `502 Bad Gateway` from the app hostname: the container is not running
+  or not listening on the configured app port. Check the deployment log
+  first (build failure vs. crash loop), then that the app port is `3000`
+  and the secret `UUID` variable is set — without it the entrypoint
+  exits immediately by design.
+- A plain browser visit to `/` returning `404` is normal: Xray only
+  answers WebSocket upgrades on `WS_PATH`.
