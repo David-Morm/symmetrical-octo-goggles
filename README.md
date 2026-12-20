@@ -46,3 +46,5 @@ If `WS_PATH` is not `/ws`, URL-encode it in the `path` parameter.
   exits immediately by design.
 - A plain browser visit to `/` returning `404` is normal: Xray only
   answers WebSocket upgrades on `WS_PATH`.
+
+Deploy note: if the platform shows no deployment after creation, a push to main triggers deploy-on-push.
